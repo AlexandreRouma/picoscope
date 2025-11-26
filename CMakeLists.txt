@@ -19,10 +19,6 @@ if (MSVC)
     find_package(glfw3 CONFIG REQUIRED)
     target_link_libraries(${PROJECT_NAME} PUBLIC glfw)
 
-    # RtAudio
-    find_package(portaudio CONFIG REQUIRED)
-    target_link_libraries(${PROJECT_NAME} PRIVATE portaudio)
-
     # Volk
     target_link_directories(${PROJECT_NAME} PUBLIC "C:/Program Files/PothosSDR/lib/")
     target_include_directories(${PROJECT_NAME} PUBLIC "C:/Program Files/PothosSDR/include/")
@@ -38,14 +34,12 @@ else()
     find_package(OpenGL REQUIRED)
 
     pkg_check_modules(GLFW3 REQUIRED glfw3)
-    pkg_check_modules(PORTAUDIO REQUIRED portaudio-2.0)
     pkg_check_modules(VOLK REQUIRED volk)
     pkg_check_modules(LIBUSB REQUIRED libusb-1.0)
 
     target_include_directories(${PROJECT_NAME} PUBLIC
         ${OPENGL_INCLUDE_DIRS}
         ${GLFW3_INCLUDE_DIRS}
-        ${PORTAUDIO_INCLUDE_DIRS}
         ${VOLK_INCLUDE_DIRS}
         ${LIBUSB_INCLUDE_DIRS}
     )
@@ -53,7 +47,6 @@ else()
     target_link_directories(${PROJECT_NAME} PUBLIC
         ${OPENGL_LIBRARY_DIRS}
         ${GLFW3_LIBRARY_DIRS}
-        ${PORTAUDIO_LIBRARY_DIRS}
         ${VOLK_LIBRARY_DIRS}
         ${LIBUSB_LIBRARY_DIRS}
     )
@@ -61,7 +54,6 @@ else()
     target_link_libraries(${PROJECT_NAME} PUBLIC
         ${OPENGL_LIBRARIES}
         ${GLFW3_LIBRARIES}
-        ${PORTAUDIO_LIBRARIES}
         ${VOLK_LIBRARIES}
         ${LIBUSB_LIBRARIES}
     )
